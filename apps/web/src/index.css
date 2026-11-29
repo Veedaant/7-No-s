@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* Pixel-arcade theme: sky blue, navy panels, neon lime accents, red pin. */
+@theme {
+  --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Silkscreen", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  /* readable bold UI font used for buttons, labels and titles */
+  --font-pixel: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-neon: #c8f31d;
+  --color-pix-blue: #1f6bff;
+  --color-pix-red: #ef2b2b;
+  --color-navy-950: #070b24;
+  --color-navy-900: #0a1030;
+  --color-navy-800: #111a4a;
+  --color-navy-700: #1a2766;
+  --animate-pop: pop 0.5s steps(6) both;
+  --animate-shake: shake 0.5s steps(8);
+  --animate-rise: rise 0.35s steps(6) both;
+  --animate-pulse-soft: pulse-soft 1.6s steps(4) infinite;
+  --animate-drift: drift 60s linear infinite;
+  --animate-bob: bob 1.6s steps(4) infinite;
+
+  @keyframes pop {
+    0% { transform: scale(0.1) rotate(-30deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+  @keyframes rise {
+    0% { transform: translateY(10px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  @keyframes drift {
+    0% { transform: translateX(-30vw); }
+    100% { transform: translateX(130vw); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+html { color-scheme: dark; -webkit-tap-highlight-color: transparent; background: #1e90ff; }
+
+body {
+  @apply font-sans text-white antialiased;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, #1478ff 0%, #2f9bff 45%, #7cc8ff 100%) fixed;
+  overscroll-behavior-y: none;
+}
+
+h1 { font-family: var(--font-display); letter-spacing: 0.02em; }
+h2 { font-weight: 800; letter-spacing: 0.04em; }
+
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #0a1030; }
+
+/* Text sitting directly on the sky needs the navy outline to stay readable. */
+.sky-text { color: #fff; text-shadow: 2px 2px 0 #0a1030, -1px -1px 0 #0a1030, 1px -1px 0 #0a1030, -1px 1px 0 #0a1030; }
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 select-none items-center justify-center gap-2 rounded-lg border-[3px] border-navy-900 px-5 py-3 font-pixel text-base font-extrabold uppercase tracking-wide transition disabled:cursor-not-allowed disabled:opacity-50;
+    box-shadow: 0 4px 0 #0a1030;
+  }
+  .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #0a1030; }
+  .btn-primary { @apply bg-pix-blue text-white hover:bg-blue-500; }
+  .btn-pink { @apply bg-neon text-navy-900 hover:bg-lime-200; }
+  .btn-ghost { @apply bg-navy-800 text-white hover:bg-navy-700; border-color: #3b5bdb; box-shadow: 0 4px 0 #0a1030; }
+  .btn-yes { @apply bg-emerald-400 text-navy-900 hover:bg-emerald-300; }
+  .btn-no { @apply bg-pix-red text-white hover:bg-red-500; }
+
+  /* Navy pill with a lime border and blue outline, like the poster's info bars. */
+  .card {
+    @apply rounded-xl bg-navy-900 p-4 text-white;
+    border: 3px solid #c8f31d;
+    box-shadow: 0 0 0 3px #1d4ed8, 0 8px 0 3px rgba(10, 16, 48, 0.45);
+    margin: 3px;
+  }
+  .input {
+    @apply min-h-12 w-full rounded-lg bg-navy-950 px-4 py-3 text-base text-white placeholder:text-slate-400;
+    border: 3px solid #3b5bdb;
+  }
+  .input:focus { border-color: #c8f31d; outline: none; }
+  .chip {
+    @apply inline-flex min-h-8 items-center gap-1.5 rounded-md border-2 border-blue-500/60 bg-navy-800 px-2.5 py-1 text-sm font-semibold text-slate-100;
+  }
+  .label { @apply mb-1 block font-pixel text-sm font-extrabold uppercase tracking-wide text-neon; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

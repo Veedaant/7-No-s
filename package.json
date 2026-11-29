@@ -1,0 +1,22 @@
+{
+  "name": "seven-nos",
+  "private": true,
+  "version": "1.0.0",
+  "description": "7 No's - a real-time multiplayer party guessing game",
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,green \"npm run dev -w @7nos/server\" \"npm run dev -w @7nos/web\"",
+    "build": "npm run build -w @7nos/web && npm run build -w @7nos/server",
+    "start": "npm run start -w @7nos/server",
+    "test": "npm run test -w @7nos/shared && npm run test -w @7nos/server",
+    "typecheck": "npm run typecheck -w @7nos/shared && npm run typecheck -w @7nos/server && npm run typecheck -w @7nos/web",
+    "icons": "node scripts/gen-icons.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}
